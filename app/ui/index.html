@@ -12,27 +12,6 @@ body[data-st=neon]{--ac:#ff35d8}body[data-st=spot]{--ac:#ece7dc}body[data-st=bou
 box-shadow:inset 1.5px 1.5px 1px #fffa,inset -1px -1px 1px #fff5,inset 0 0 30px #fff1,inset 0 -18px 30px -12px #fff3,0 24px 60px #0007}
 .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(320px circle at var(--mx,30%) var(--my,0),#fff4,transparent 65%);transition:opacity .4s}
 @property --h{syntax:'<number>';inherits:true;initial-value:340}
-/* curved sidebar */
-.sbw{width:96px;align-self:center;height:min(800px,95vh);flex:none;position:relative;z-index:30;margin-left:14px}
-#sb{position:absolute;left:0;top:0;height:100%;width:96px;will-change:width;display:flex;flex-direction:column;padding:22px 0 18px;border-radius:40px;overflow:hidden;
-transition:width .7s cubic-bezier(.3,1.35,.4,1)}
-#sb:hover,#sb.pin{width:268px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:0 16px 14px;white-space:nowrap}.logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.16em;font-size:13px}
-.logo u{margin-left:12px;width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;text-decoration:none;background:linear-gradient(135deg,#fffd,#fff5);color:#123;box-shadow:inset 1px 1px 2px #fff,0 6px 14px #0005}
-.col{opacity:0;border:0;width:28px;height:28px;border-radius:9px;color:inherit;background:#fff2;cursor:pointer;transition:.4s}
-.prof{display:flex;gap:14px;align-items:center;margin:0 16px 12px;padding:8px 12px;border-radius:20px;background:#fff2;white-space:nowrap;overflow:hidden;box-shadow:inset 1px 1px 1px #fff6}
-.prof u{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;text-decoration:none;font-weight:700;background:radial-gradient(circle at 30% 25%,#fff,#7fb2ff 50%,#a45cff)}
-.prof em{font-style:normal;font-size:10px;padding:2px 7px;border-radius:9px;background:#fffd;color:#123;margin-left:6px}.prof small{display:block;opacity:.65}
-#sn{padding:4px 16px;overflow:auto;scrollbar-width:none;flex:1;min-height:0}.si{display:flex;align-items:center;gap:14px;padding:11px 12px;border-radius:18px;cursor:pointer;white-space:nowrap;transition:background .4s,transform .5s cubic-bezier(.34,2,.5,1)}
-.si i{font-style:normal;width:40px;text-align:center;flex:none}.si em{margin-left:auto;font-style:normal;transition:transform .4s}.gr.open>.si em{transform:rotate(90deg)}
-.si span,.si em,.prof>div,.logo b,#stat,.col{opacity:0;transform:translateX(-8px);transition:.4s}
-#sb:hover :is(.si span,.si em,.prof>div,.logo b,#stat),#sb.pin :is(.si span,.si em,.prof>div,.logo b,#stat),#sb:hover .col,#sb.pin .col{opacity:1;transform:none;transition-delay:.12s}
-.si:hover{transform:translateX(4px) scale(1.03);background:#fff2;box-shadow:0 0 20px #fff3}.si.on{background:linear-gradient(135deg,#fff6,#fff2);box-shadow:inset 1px 1px 1px #fffc,0 0 26px #fff4,0 8px 20px #0004}
-.sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.3,1.3,.4,1)}.gr.open .sub{grid-template-rows:1fr}.sub>div{overflow:hidden}#sb:not(:hover):not(.pin) .sub{display:none}
-.sub a{display:block;margin:2px 0;padding:9px 14px 9px 66px;border-radius:13px;opacity:.7;cursor:pointer;white-space:nowrap;transition:.3s}.sub a:hover{opacity:1;background:#fff2}.sub a.on{opacity:1;background:#fff3;box-shadow:inset 1px 1px 1px #fff8}
-#nc{margin:8px 16px;padding:10px 12px;border-radius:22px;display:flex;flex-shrink:0;gap:12px;align-items:center;white-space:nowrap;overflow:hidden;background:linear-gradient(135deg,#fffe,#d9e4ff);color:#102;box-shadow:0 10px 24px #0005}
-.gem{width:40px;text-align:center;font-size:26px;flex:none;background:linear-gradient(135deg,#6a5cff,#36d6ff);-webkit-background-clip:text;color:transparent}#stat{font-size:12px}#stat b{display:block;font:800 19px system-ui}
-.sbb{margin:0 14px}
 /* windows */
 main{flex:1;min-width:0;position:relative;display:flex;flex-direction:column}
 .p{display:none;flex:1;overflow:auto;padding:26px 28px 130px;margin-bottom:-4px;scrollbar-width:none}.p.on{display:block;animation:win .7s cubic-bezier(.2,1.3,.3,1)}
@@ -114,13 +93,12 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.22,1.14)}
 input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:#ffffff26}input[type=range]::-moz-range-progress{height:8px;border-radius:9px;background:#ffffffd9}input[type=range]::-moz-range-thumb{width:34px;height:20px;border:0;border-radius:12px;background:#fffd}
 .glass{background:linear-gradient(135deg,#ffffff3a,#ffffff10 55%,#ffffff22);backdrop-filter:blur(10px) saturate(175%) brightness(1.12);-webkit-backdrop-filter:blur(10px) saturate(175%) brightness(1.12);
 box-shadow:inset 1.5px 1.5px 1px #ffffffcc,inset -1px -1px 1px #ffffff66,inset 0 0 28px #ffffff1c,inset 0 -16px 28px -14px #ffffff40,0 20px 50px #0006}
-.dock{backdrop-filter:url(#rf) blur(5px) saturate(185%) brightness(1.12)}#sb{backdrop-filter:blur(16px) saturate(180%) brightness(1.1);-webkit-backdrop-filter:blur(16px) saturate(180%) brightness(1.1)}.tb{backdrop-filter:blur(8px) saturate(180%) brightness(1.12);-webkit-backdrop-filter:blur(8px) saturate(180%) brightness(1.12)}.btn{background:#ffffff26}
-#rim{position:absolute;left:0;top:0;pointer-events:none;z-index:9;overflow:visible}#rp{fill:none;stroke:url(#rg);stroke-width:2.6}
+.dock{backdrop-filter:url(#rf) blur(5px) saturate(185%) brightness(1.12)}.tb{backdrop-filter:blur(8px) saturate(180%) brightness(1.12);-webkit-backdrop-filter:blur(8px) saturate(180%) brightness(1.12)}.btn{background:#ffffff26}
 /* crystal-clear glass: almost no blur, light bends and catches on the edges */
 .glass{background:linear-gradient(135deg,#ffffff26,#ffffff08 50%,#ffffff14);backdrop-filter:blur(2px) saturate(190%) brightness(1.1);-webkit-backdrop-filter:blur(2px) saturate(190%) brightness(1.1);
 box-shadow:inset 1.5px 1.5px 0 #ffffffd9,inset -1.5px -1.5px 0 #ffffff55,inset 0 0 22px #ffffff14,inset 0 -14px 24px -14px #ffffff55,0 18px 44px #0005}
 .dock{backdrop-filter:url(#rf) blur(2px) saturate(190%) brightness(1.1)}.tb{backdrop-filter:blur(3px) saturate(190%) brightness(1.1);-webkit-backdrop-filter:blur(3px) saturate(190%) brightness(1.1)}
-#sb{background:linear-gradient(135deg,#ffffff2a,#0b102438 60%,#ffffff1a);backdrop-filter:blur(7px) saturate(190%) brightness(1.08);-webkit-backdrop-filter:blur(7px) saturate(190%) brightness(1.08)}
+
 .gw i{backdrop-filter:blur(0) saturate(280%) brightness(1.4)}
 /* frost crystal: clear glass + fine frost grain + bright bevel, and crisp shapes behind so the glass has something to bend */
 .bg::before{content:"";position:absolute;inset:0;background:
@@ -138,8 +116,6 @@ linear-gradient(115deg,#0000 38%,#ffffff12 38.2%,#ffffff04 44%,#0000 44.2%),line
 #md{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:#0008;opacity:0;pointer-events:none;transition:opacity .25s}#md.on{opacity:1;pointer-events:auto}#md .glass{width:min(440px,90vw);padding:26px;transform:scale(.94);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}#md.on .glass{transform:none}#md h3{margin:0 0 12px}
 /* wallpaper (real element so liquidGL can refract it) */
 body{position:relative}.bg{position:absolute!important;inset:0;height:100%;overflow:hidden;background:#070b1d!important}.bg img{position:absolute;max-width:none;user-select:none;pointer-events:none}.bg::before{display:none!important}.bg::after{opacity:.04}
-/* sidebar: top-level only, smooth open (sub pages live in the tab bar) */
-.sub,.si em{display:none!important}#sb{transition:width .55s cubic-bezier(.3,1.3,.4,1) .22s}#sb:hover,#sb.pin{transition-delay:.05s}
 /* sub-page tab bar */
 #stb{display:flex;gap:2px;padding:5px;border-radius:999px;margin:0 0 12px;align-self:flex-start;max-width:100%;overflow:auto;scrollbar-width:none;position:relative}
 #stb a{position:relative;z-index:1;padding:8px 18px;border-radius:999px;cursor:pointer;font-size:13px;white-space:nowrap;opacity:.7;transition:opacity .3s,transform .4s cubic-bezier(.34,2,.5,1)}#stb a:hover{opacity:1;transform:translateY(-1px)}#stb a.on{opacity:1}
@@ -155,9 +131,8 @@ body.gl #ih{background:transparent!important;backdrop-filter:none!important;-web
 .gw i{left:0;transition:none!important}
 body[data-st=bounce] .dock:not(.hovering) a.on i,body[data-st=bounce] .dock a.hv i{transform:translateY(-32px) scale(1.3)}body[data-st=bounce] .dock a.hv{color:var(--ac)}
 .ic{flex:none;vertical-align:middle}.btn .ic{vertical-align:-3px;margin-right:6px}.btn.ib .ic,.rb .ic,#wc .ic,.tt .n .ic{margin:0;vertical-align:middle}
-.dock a i,.si i{display:grid;place-items:center}.dock a i{height:22px}
+.dock a i{display:grid;place-items:center}.dock a i{height:22px}
 .gem{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#17130f!important}
-.logo{letter-spacing:0!important;font-size:16px!important;font-weight:600}
 .rw.h,.tt.h,.pbox b,.fc small{text-transform:none!important;letter-spacing:0!important;font-size:12px!important}
 .bar b{background:var(--ac)!important;box-shadow:none!important;animation:none!important}
 .btn.on{background:#ece7dc!important;color:#17130f!important;box-shadow:inset 0 1px 0 #ffffffb0!important}
@@ -167,7 +142,7 @@ body[data-st=bounce] .dock:not(.hovering) a.on i,body[data-st=bounce] .dock a.hv
 .glass{background:rgba(255,255,255,.07);backdrop-filter:brightness(1.07) saturate(1.15);-webkit-backdrop-filter:brightness(1.07) saturate(1.15);
 box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.1),0 14px 34px rgba(0,0,0,.4)}
 .glass::before,.glass::after{display:none!important}
-#sb{background:rgba(255,255,255,.07);backdrop-filter:blur(10px) brightness(1.06);-webkit-backdrop-filter:blur(10px) brightness(1.06)}#sb:hover,#sb.pin{backdrop-filter:blur(16px) brightness(1.06);-webkit-backdrop-filter:blur(16px) brightness(1.06)}
+
 .dock{backdrop-filter:brightness(1.07) saturate(1.15)}.tb{backdrop-filter:brightness(1.07) saturate(1.15);-webkit-backdrop-filter:brightness(1.07) saturate(1.15)}
 /* ---- dock in GL mode: each style keeps its own look ---- */
 .dock{z-index:23!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
@@ -177,14 +152,177 @@ body.gl[data-st=neon] .dock{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 
 body.gl[data-st=spot] #ih{display:none}
 body.gl[data-st=spot] #fx{display:block;top:3px;bottom:3px;border-radius:0;clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 92%)!important}
 body.gl[data-st=bounce] #fx{display:none}
+/* Curved glass sidebar */
+.sbw{
+  --sidebar-ease:cubic-bezier(.22,1,.36,1);
+  width:72px;margin-left:14px;flex:none;position:relative;z-index:30;
+  transition:width 320ms var(--sidebar-ease);
+}
+.sbw:has(> #sb[data-expanded="true"]){width:260px}
+#sb{
+  --sidebar-border:#ffffff24;
+  --sidebar-muted:#dedede;
+  position:absolute;inset:0;
+  color:#f7f7f7;
+}
+.sidebar-panel{
+  position:absolute;inset:0;display:flex;flex-direction:column;isolation:isolate;
+  will-change:transform;
+}
+.sidebar-glass{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:21px;
+  background:linear-gradient(155deg,#ffffff18,transparent 58%,#ffffff15),#ffffff0e;
+  backdrop-filter:blur(4px) brightness(1.07) saturate(1.15);
+}
+.sidebar-reflection{
+  position:absolute;inset:0;opacity:0;
+  will-change:transform,opacity;
+  background:radial-gradient(ellipse 144px 120px at center,#ffffff24,transparent);
+}
+#rim{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#rp{fill:none;stroke:url(#rg);stroke-width:1.25}
+.sidebar-header{
+  position:relative;display:flex;align-items:center;justify-content:flex-end;
+  height:56px;flex:none;margin-inline:16px;
+}
+.sidebar-header::after{content:"";position:absolute;inset:auto 0 0;border-bottom:1px solid var(--sidebar-border);pointer-events:none}
+.sidebar-brand{
+  position:absolute;left:4px;right:48px;
+  font-size:16px;font-weight:600;pointer-events:none;
+}
+.sidebar-tile{
+  display:grid;place-items:center;flex:none;width:32px;height:32px;
+  border:1px solid transparent;border-radius:8px;color:inherit;
+}
+button.sidebar-toggle{
+  margin-right:4px;padding:0;cursor:pointer;
+  border-color:var(--sidebar-border);background:#ffffff12;
+  transition:background-color 140ms;
+}
+.sidebar-toggle:hover{background-color:#ffffff26}
+.sidebar-toggle svg{transition:transform 240ms var(--sidebar-ease)}
+#sb[data-expanded="true"] .sidebar-toggle svg{transform:rotate(180deg)}
+.sidebar-label{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  opacity:0;transform:translateX(-4px);transition:opacity 85ms linear,transform 180ms var(--sidebar-ease);
+}
+#sb[data-expanded="true"] .sidebar-label{opacity:1;transform:none;transition-delay:65ms}
+.sidebar-profile{
+  width:calc(100% - 32px);margin-inline:16px;padding:12px 4px;
+  display:flex;align-items:center;gap:12px;flex:none;text-align:left;font:inherit;
+  border:0;border-bottom:1px solid var(--sidebar-border);background:none;color:inherit;cursor:pointer;
+}
+.sidebar-avatar{position:relative;flex:none}
+#sav{
+  display:grid;place-items:center;width:32px;height:32px;border-radius:50%;
+  background:#ffffff18 center/cover;border:1px solid #ffffff70;font-weight:600;
+  transition:box-shadow 140ms;
+}
+#sidebar-status{
+  position:absolute;right:-2px;bottom:-1px;width:10px;height:10px;
+  border:2px solid #333;border-radius:50%;
+}
+.sidebar-profile:hover #sav,.sidebar-profile[aria-current="page"] #sav{box-shadow:0 0 0 2px #ffffff40}
+.sidebar-profile b,.sidebar-profile small{display:block;overflow:hidden;text-overflow:ellipsis}
+.sidebar-profile b{font-size:13px;font-weight:600}
+.sidebar-profile small{font-size:12px;color:var(--sidebar-muted)}
+#sn{
+  flex:1;min-height:0;overflow:auto;scrollbar-width:none;padding:12px;
+  transition:padding-right 320ms var(--sidebar-ease);
+}
+#sb[data-expanded="true"] #sn{padding-right:24px}
+.sidebar-group+.sidebar-group{margin-top:4px}
+.si{
+  position:relative;display:flex;align-items:center;gap:12px;width:100%;
+  min-height:40px;padding:3px 7px;border:1px solid transparent;border-radius:10px;
+  text-align:left;font:inherit;font-weight:500;color:inherit;background:transparent;cursor:pointer;
+  transition:background-color 140ms,border-color 140ms;
+}
+.si:hover{background-color:#ffffff12}
+.si[aria-current="page"],.si.on{background-color:#ffffff20;border-color:#ffffff30}
+.si.on::before,.si[aria-current="page"]::before{
+  content:"";position:absolute;left:3px;width:2px;height:12px;
+  border-radius:2px;background:#ffffffe0;
+}
+.si.on .sidebar-tile,.si[aria-current="page"] .sidebar-tile{
+  color:#202020;background:#f2f2f2;
+}
+.sidebar-chevron{flex:none;display:grid;place-items:center;width:16px;margin-left:auto;color:var(--sidebar-muted)}
+.sidebar-chevron > span{
+  display:block;width:6px;height:6px;border:solid currentColor;border-width:1px 1px 0 0;
+  rotate:45deg;transition:rotate 180ms var(--sidebar-ease);
+}
+.si[aria-expanded="true"] .sidebar-chevron > span{rotate:135deg}
+.sidebar-children{
+  display:grid;grid-template-rows:1fr;opacity:1;
+  transition:grid-template-rows 240ms var(--sidebar-ease),opacity 140ms;
+}
+.sidebar-children[inert]{grid-template-rows:0fr;opacity:0}
+.sidebar-children-clip{min-height:0;overflow:hidden}
+.sidebar-children-list{margin:4px 0 4px 24px;padding-left:12px;border-left:1px solid #ffffff40}
+.sidebar-child{
+  position:relative;display:block;width:100%;min-height:28px;padding:4px 8px;
+  text-align:left;font:inherit;font-size:13px;white-space:nowrap;color:var(--sidebar-muted);
+  border:1px solid transparent;border-radius:8px;background:transparent;cursor:pointer;
+  transition:background-color 140ms,border-color 140ms,color 140ms;
+}
+.sidebar-child::before{
+  content:"";position:absolute;left:-13px;top:50%;width:8px;border-top:1px solid #ffffff40;
+}
+.sidebar-child:hover{color:#fff;background-color:#ffffff12}
+.sidebar-child[aria-current="page"]{color:#fff;background-color:#ffffff20;border-color:#ffffff30}
+.sidebar-footer{flex:none;padding:0 12px 12px}
+#nc{
+  display:flex;align-items:center;gap:12px;height:76px;margin-bottom:8px;
+  overflow:hidden;padding:0 11px;border:1px solid var(--sidebar-border);border-radius:12px;
+  background:#ffffff0d;
+  font-size:12px;
+}
+.sidebar-emblem{
+  flex:none;width:24px;height:44px;clip-path:polygon(50% 0,100% 52%,50% 100%,0 52%);
+  background:
+    conic-gradient(from 25deg at 50% 54%,#d1d1d1 0 63deg,#aaa 63deg 155deg,
+       #656565 155deg 212deg,#9d9d9d 212deg 246deg,#f5f5f5 246deg 335deg,#d1d1d1 335deg);
+}
+#stat{font-size:12px;color:var(--sidebar-muted);font-variant-numeric:tabular-nums}
+#stat b{display:block;font-size:18px;font-weight:600;color:#f7f7f7}
+#sb button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.tb input{min-width:0}
+@media (max-width:1220px){
+  .tb{gap:8px;padding-inline:12px}
+  .tb h2{overflow:hidden;text-overflow:ellipsis}
+}
+@media (prefers-reduced-motion:reduce){.sbw,#sb *{transition:none!important}}
 </style></head><body data-st="liquid">
-<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg" x2="100%" y2="100%"><stop stop-color="#fff" stop-opacity=".88"/><stop offset=".45" stop-color="#fff" stop-opacity=".32"/><stop offset=".78" stop-color="#fff" stop-opacity=".48"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient>
 <filter id="rf" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".008 .011" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter>
 <filter id="goo"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -10"/></filter></defs></svg>
 <div class="bg"><img id="wall" src="bg.jpg" alt=""></div>
-<div class="sbw"><aside id="sb" class="glass"><svg id="rim"><path id="rp"/></svg><div class="top"><div class="logo"><u><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg></u><b>Glassload</b></div><button class="col" onclick="$('#sb').classList.toggle('pin')" title="Pin sidebar"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15"/></svg></button></div>
-<div class="prof" onclick="go('pf')" style="cursor:pointer"><u id="sav">G</u><div><b><span id="snm">Glass user</span></b><small>This device</small></div></div><nav id="sn"></nav>
-<div id="nc"><i class="gem"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg></i><div id="stat"></div></div></aside></div>
+<div class="sbw">
+  <aside id="sb" data-expanded="false" data-liquid-ignore aria-label="Glassload sidebar">
+    <div class="sidebar-panel">
+      <div class="sidebar-glass" aria-hidden="true"><div class="sidebar-reflection"></div></div>
+      <svg id="rim" aria-hidden="true"><path id="rp"/></svg>
+      <header class="sidebar-header">
+        <div class="sidebar-brand sidebar-label">Glassload</div>
+        <button class="sidebar-toggle sidebar-tile" type="button" aria-controls="sn" aria-expanded="false" aria-label="Expand sidebar" title="Expand sidebar">
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h10m-4-4 4 4-4 4m8-11v14"/></svg>
+        </button>
+      </header>
+      <button class="sidebar-profile" type="button" aria-label="Profile" title="Profile" onclick="go('pf')">
+        <span class="sidebar-avatar"><span id="sav">G</span><span id="sidebar-status" aria-hidden="true"></span></span>
+        <span class="sidebar-label"><b id="snm">Glass user</b><small>This device</small></span>
+      </button>
+      <nav id="sn" aria-label="Main navigation"></nav>
+      <footer class="sidebar-footer">
+        <div id="nc" role="group" aria-label="Download activity">
+          <span class="sidebar-emblem" aria-hidden="true"></span>
+          <div class="sidebar-label">Download activity<div id="stat"><b>0 KB/s</b>0 active · 0 waiting</div></div>
+        </div>
+      </footer>
+    </div>
+  </aside>
+</div>
 <main>
 <header class="tb glass lgl"><h2 id="tt">Downloads</h2><input id="qa" placeholder="Paste a link and press Enter to download" onkeydown="if(event.key=='Enter'&&this.value){add('file',[this.value]);this.value='';go('dl','act')}">
 <select id="ql" onchange="api('settings',{limit:this.value})"><option value="0">Limit: unlimited</option><option value="64">512 Kb/s</option><option value="125">1 Mb/s</option><option value="625">5 Mb/s</option><option value="1500">12 Mb/s</option><option value="12500">100 Mb/s</option><option value="125000">1000 Mb/s</option></select>
@@ -225,19 +363,165 @@ let st={S:{},D:[]},lib=[],q=[],ci=-1,sh=0,snOn=1,w='dl',sb='act',pv='',mk='',cs=
 const ac=new(window.AudioContext||webkitAudioContext)();
 function snd(f=480,t0=.2){if(!snOn)return;ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.2,t+.09);o.frequency.exponentialRampToValueAtTime(f*1.3,t+.2);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+t0);o.connect(g);g.connect(ac.destination);o.start();o.stop(t+t0+.02)}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.si,.dock a');if(!b)return;snd(b.closest('.dock')?620:480);if(b.classList.contains('btn')){const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rp';s.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;width:14px;height:14px`;b.append(s);setTimeout(()=>s.remove(),700)}});
-function sbPath(w,h){const R=40,d=Math.min(24,w*.16),k=h/2;return `M${R} 0H${w-R}Q${w} 0 ${w} ${R}C${w} ${h*.25} ${w-d} ${h*.3} ${w-d} ${k}C${w-d} ${h*.7} ${w} ${h*.75} ${w} ${h-R}Q${w} ${h} ${w-R} ${h}H${R}Q0 ${h} 0 ${h-R}C0 ${h*.75} ${d} ${h*.7} ${d} ${k}C${d} ${h*.3} 0 ${h*.25} 0 ${R}Q0 0 ${R} 0Z`}
-{const e=$('#sb');new ResizeObserver(()=>{const w=e.offsetWidth,h=e.offsetHeight,p=sbPath(w,h);e.style.clipPath=`path('${p}')`;$('#rim').setAttribute('width',w);$('#rim').setAttribute('height',h);$('#rp').setAttribute('d',p)}).observe(e)}
+const sidebar = $('#sb');
+const sidebarToggle = sidebar.querySelector('.sidebar-toggle');
+const sidebarPanel = sidebar.querySelector('.sidebar-panel');
+const sidebarGlass = sidebar.querySelector('.sidebar-glass');
+const sidebarReflection = sidebar.querySelector('.sidebar-reflection');
+const sidebarEdge = $('#rp');
+
+new ResizeObserver(([entry]) => {
+  const { width, height } = entry.contentRect;
+  const left = 1, top = 1, right = width - 1, bottom = height - 1;
+  const corner = 21;
+  const curve = 4 + 16 * Math.max(0, Math.min(1, (width - 72) / 188));
+  const path = `M${left + corner} ${top} H${right - corner}
+    Q${right} ${top} ${right} ${top + corner}
+    C${right} ${height * .14} ${right - curve} ${height * .30} ${right - curve} ${height * .54}
+    C${right - curve} ${height * .76} ${right} ${height * .88} ${right} ${bottom - corner}
+    Q${right} ${bottom} ${right - corner} ${bottom} H${left + corner}
+    Q${left} ${bottom} ${left} ${bottom - corner} V${top + corner}
+    Q${left} ${top} ${left + corner} ${top} Z`.replace(/\s+/g, ' ');
+  sidebarGlass.style.clipPath = `path("${path}")`;
+  sidebarEdge.setAttribute('d', path);
+}).observe(sidebar);
+
+const sidebarReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const sidebarPointer = { x: 0, y: 0, hover: 0 };
+const sidebarMotion = { ...sidebarPointer };
+let sidebarFrame = 0;
+let sidebarLastFrame = 0;
+
+function resetSidebarMotion() {
+  cancelAnimationFrame(sidebarFrame);
+  sidebarFrame = sidebarLastFrame = 0;
+  Object.assign(sidebarMotion, { x: 0, y: 0, hover: 0 });
+  Object.assign(sidebarPointer, sidebarMotion);
+  sidebarPanel.style.transform = '';
+  sidebarReflection.style.opacity = '';
+}
+
+function animateSidebar(now) {
+  const elapsed = sidebarLastFrame ? now - sidebarLastFrame : 16;
+  sidebarLastFrame = now;
+  const ease = 1 - Math.exp(-elapsed / (sidebarPointer.hover ? 54 : 70));
+  let settled = true;
+  for (const axis of ['x', 'y', 'hover']) {
+    const remaining = sidebarPointer[axis] - sidebarMotion[axis];
+    if (Math.abs(remaining) < .002) {
+      sidebarMotion[axis] = sidebarPointer[axis];
+    } else {
+      sidebarMotion[axis] += remaining * ease;
+      settled = false;
+    }
+  }
+  const { x, y, hover } = sidebarMotion;
+  if (settled && !hover) {
+    resetSidebarMotion();
+    return;
+  }
+  sidebarPanel.style.transform = `translate3d(${x * 2.8}px,${y * 3.2}px,0) rotate(${x * .18}deg)`;
+  sidebarReflection.style.transform = `translate3d(${x * 50}%,${y * 50}%,0)`;
+  sidebarReflection.style.opacity = hover;
+  sidebarFrame = settled ? 0 : requestAnimationFrame(animateSidebar);
+  if (settled) sidebarLastFrame = 0;
+}
+
+function scheduleSidebarMotion() {
+  if (!sidebarFrame) sidebarFrame = requestAnimationFrame(animateSidebar);
+}
+
+sidebar.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch' || sidebarReducedMotion.matches) return;
+  const bounds = sidebar.getBoundingClientRect();
+  sidebarPointer.x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
+  sidebarPointer.y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
+  sidebarPointer.hover = 1;
+  scheduleSidebarMotion();
+});
+sidebar.addEventListener('pointerleave', () => {
+  if (!sidebarPointer.hover) return;
+  Object.assign(sidebarPointer, { x: 0, y: 0, hover: 0 });
+  scheduleSidebarMotion();
+});
+sidebar.addEventListener('pointercancel', resetSidebarMotion);
+sidebarReducedMotion.addEventListener('change', resetSidebarMotion);
+addEventListener('blur', resetSidebarMotion);
+
 let rq=0;document.addEventListener('pointermove',e=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const g=e.target.closest&&e.target.closest('.dock,#cap,.tb');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}})});
 const sp=e=>{const r=e.target&&e.target.type?e.target:e;r.style.setProperty('--p',(r.value-(r.min||0))/((r.max||100)-(r.min||0))*100+'%')};document.addEventListener('input',e=>{if(e.target.type=='range')sp(e)});
 const IC={"download":"<path d=\"M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14\"/>","music":"<path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\"/>","play":"<path d=\"M8 5.5v13l11-6.5z\"/>","pause":"<path d=\"M8.5 5.5v13M15.5 5.5v13\"/>","user":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4.5 20.5c.8-3.6 4-5.5 7.5-5.5s6.7 1.9 7.5 5.5\"/>","sliders":"<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>","x":"<path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/>","folder":"<path d=\"M3.5 7.5a2 2 0 012-2H9l2 2h7.5a2 2 0 012 2v8a2 2 0 01-2 2h-13a2 2 0 01-2-2z\"/>","external":"<path d=\"M14 4.5h5.5V10M19.5 4.5L11 13M17.5 14v4.5a1 1 0 01-1 1h-10a1 1 0 01-1-1v-10a1 1 0 011-1H11\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","shuffle":"<path d=\"M4 7h3c4.5 0 5.5 10 10 10h3M4 17h3c1.4 0 2.5-.8 3.3-2M13.7 9c.9-1.2 2-2 3.3-2h3M17.5 4l2.5 3-2.5 3M17.5 14l2.5 3-2.5 3\"/>","prev":"<path d=\"M18 6v12L8.5 12zM6 6v12\"/>","next":"<path d=\"M6 6v12l9.5-6zM18 6v12\"/>","repeat":"<path d=\"M4 11V9.5A2.5 2.5 0 016.5 7H19l-3-3M20 13v1.5a2.5 2.5 0 01-2.5 2.5H5l3 3\"/>","volume":"<path d=\"M4 9.5v5h3.5L12.5 19V5l-5 4.5zM16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11\"/>","expand":"<path d=\"M14 4.5h5.5V10M10 19.5H4.5V14M19.5 4.5l-6.5 6.5M4.5 19.5L11 13\"/>","trash":"<path d=\"M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7\"/>","minus":"<path d=\"M5.5 12h13\"/>","square":"<rect x=\"5.5\" y=\"5.5\" width=\"13\" height=\"13\" rx=\"2\"/>","file":"<path d=\"M6.5 3.5h7l4.5 4.5v12.5h-11.5zM13.5 3.5V8H18\"/>","video":"<rect x=\"3.5\" y=\"6.5\" width=\"12\" height=\"11\" rx=\"2\"/><path d=\"M15.5 10.5l5-3v9l-5-3\"/>","archive":"<rect x=\"4\" y=\"4.5\" width=\"16\" height=\"4.5\" rx=\"1\"/><path d=\"M5.5 9v10.5h13V9M10 13h4\"/>","disc":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/>","panel":"<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M9.5 4.5v15\"/>"};const I=(n,z=18)=>`<svg class="ic" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 const W={dl:['Downloads','download',[['Active','act','L'],['Queue & schedule','que','L'],['Completed','done','L'],['Add links','add','A']]],mu:['Music','music',[['Listen Now','ln','M'],['Radio','rad','R'],['Recently Added','ra','M'],['Songs','songs','M'],['Artists','art','M'],['Playlists','pls','M'],['Add music','imp','I']]],pf:['Profile','user',[['Profile','me','P']]],yt:['YouTube','play',[['Download','y','Y'],['History','yh','Y']]],set:['Settings','sliders',[['General','gen','G']]]};
 $('#dk').insertAdjacentHTML('beforeend',['dl','mu','yt','pf','set'].map(k=>`<a data-w="${k}" data-liquid-ignore onclick="go('${k}')"><i>${I(W[k][1],20)}</i>${W[k][0]}</a>`).join(''));
-$('#sn').innerHTML=['dl','mu','yt','pf','set'].map(k=>`<div class="gr" data-k="${k}"><a class="si" onclick="go('${k}')"><i>${I(W[k][1],20)}</i><span>${W[k][0]}</span><em>›</em></a><div class="sub"><div>${W[k][2].map(x=>`<a data-k="${k}" data-s="${x[1]}" onclick="go('${k}','${x[1]}')">${x[0]}</a>`).join('')}</div></div></div>`).join('');
+function sidebarButton(key) {
+  const [label, icon, pages] = W[key];
+  const nested = pages.length > 1;
+  return `<button class="si" type="button" data-sidebar-page="${key}" aria-label="${label}" title="${label}"
+    ${nested ? `aria-controls="sidebar-${key}" aria-expanded="false"` : ''} onclick="go('${key}')">
+    <span class="sidebar-tile" aria-hidden="true">${I(icon, 18)}</span>
+    <span class="sidebar-label">${label}</span>
+    ${nested ? '<span class="sidebar-chevron sidebar-label" aria-hidden="true"><span></span></span>' : ''}
+  </button>`;
+}
+
+$('#sn').innerHTML = ['dl', 'mu', 'yt'].map(key => `
+  <div class="sidebar-group">
+    ${sidebarButton(key)}
+    <div class="sidebar-children" id="sidebar-${key}" inert>
+      <div class="sidebar-children-clip"><div class="sidebar-children-list">
+        ${W[key][2].map(([label, page]) => `<button class="sidebar-child" type="button" data-page="${page}" onclick="go('${key}','${page}')">${label}</button>`).join('')}
+      </div></div>
+    </div>
+  </div>`).join('');
+sidebar.querySelector('.sidebar-footer').insertAdjacentHTML('beforeend', sidebarButton('set'));
+const sidebarPages = sidebar.querySelectorAll('[data-sidebar-page]');
+const sidebarProfile = sidebar.querySelector('.sidebar-profile');
+
+function updateSidebar() {
+  const expanded = sidebar.dataset.expanded === 'true';
+  sidebarProfile.setAttribute('aria-current', w === 'pf' ? 'page' : 'false');
+  for (const button of sidebarPages) {
+    const active = button.dataset.sidebarPage === w;
+    const childrenId = button.getAttribute('aria-controls');
+    button.classList.toggle('on', active);
+    if (childrenId) {
+      const children = document.getElementById(childrenId);
+      const showChildren = active && expanded;
+      button.setAttribute('aria-expanded', showChildren);
+      button.setAttribute('aria-current', active && !showChildren ? 'page' : 'false');
+      if (!showChildren && children.contains(document.activeElement)) button.focus({preventScroll:true});
+      children.inert = !showChildren;
+      for (const child of children.querySelectorAll('.sidebar-child')) {
+        child.setAttribute('aria-current', active && child.dataset.page === sb ? 'page' : 'false');
+      }
+    } else {
+      button.setAttribute('aria-current', active ? 'page' : 'false');
+    }
+  }
+}
+
+function setSidebarExpanded(expanded) {
+  const label = expanded ? 'Collapse sidebar' : 'Expand sidebar';
+  sidebar.dataset.expanded = expanded;
+  sidebarToggle.setAttribute('aria-expanded', expanded);
+  sidebarToggle.setAttribute('aria-label', label);
+  sidebarToggle.title = label;
+  updateSidebar();
+  recap();
+}
+
+sidebarToggle.addEventListener('click', () => setSidebarExpanded(sidebar.dataset.expanded !== 'true'));
+sidebar.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && sidebar.dataset.expanded === 'true') {
+    sidebarToggle.focus();
+    setSidebarExpanded(false);
+  }
+});
 let tw='';
 function tabs(){const L=W[w][2],b=$('#stb');b.style.display=L.length>1?'flex':'none';if(tw!=w){tw=w;b.innerHTML='<i class="hl"></i>'+L.map(x=>`<a data-s="${x[1]}" onclick="go(w,'${x[1]}')">${x[0]}</a>`).join('');const h=b.querySelector('.hl');h.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>h.style.transition=''))}
 b.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.s==sb));const a=b.querySelector('a.on'),h=b.querySelector('.hl');if(a){h.style.left=a.offsetLeft+'px';h.style.width=a.offsetWidth+'px'}}
 function go(nw,ns){w=nw;sb=ns||W[w][2][0][1];let s=W[w][2].find(s=>s[1]==sb);if(!s){s=W[w][2][0];sb=s[1]}
-document.querySelectorAll('.gr').forEach(g=>g.firstElementChild.classList.toggle('on',g.dataset.k==w));$('#Y').dataset.v=sb;tabs();
+updateSidebar();$('#Y').dataset.v=sb;tabs();
 document.querySelectorAll('.p').forEach(p=>p.classList.toggle('on',p.id==s[2]));document.querySelectorAll('.dock a').forEach(a=>a.classList.toggle('on',a.dataset.w==w));$('#tt').textContent=W[w][0]+'  ·  '+s[0];$('#cap').style.display=w=='mu'?'flex':'none';av='';place(null,null,!DL.init);rd();rl();recap();if(w=='pf')rp_()}
 const dk=$('#dk'),ih=$('#ih'),DL={x:0,w:0,vx:0,vw:0,tx:0,tw:0,run:0,t:0,init:0};let dockPointer=null,dx=0,hv=null;
 const dTabs=()=>[...document.querySelectorAll('.dock a')];
@@ -315,7 +599,7 @@ const SC={online:'#3ba55d',idle:'#faa61a',dnd:'#ed4245',invisible:'#747f8d'};
 function spf(){try{kvs('pf',pf)}catch(e){alert('Image too large to store. Try a smaller one.')}}
 function img(id,key){const f=$('#'+id).files[0];if(!f)return;if(f.size>3e6){alert('Max 3 MB');return}const r=new FileReader();r.onload=()=>{pf[key]=r.result;spf();rp_()};r.readAsDataURL(f)}
 function rp_(){const u=pf.avatar?`url(${pf.avatar})`:'',L=(pf.name||'G')[0].toUpperCase();$('#pbn').style.backgroundImage=pf.banner?`url(${pf.banner})`:'';$('#P').style.setProperty('--pc',pf.color);
-for(const e of[$('#pav'),$('#sav')]){e.style.backgroundImage=u;e.textContent=pf.avatar?'':L}$('#pnm').textContent=$('#snm').textContent=pf.name;$('#pbio').textContent=pf.bio;$('#psn').textContent=pf.since;$('#psd').style.background=SC[pf.status];
+for(const e of[$('#pav'),$('#sav')]){e.style.backgroundImage=u;e.textContent=pf.avatar?'':L}$('#pnm').textContent=$('#snm').textContent=pf.name;$('#pbio').textContent=pf.bio;$('#psn').textContent=pf.since;$('#psd').style.background=$('#sidebar-status').style.background=SC[pf.status];
 $('#p1').textContent=st.D.filter(d=>d.status=='complete').length;$('#p2').textContent=lib.length;$('#p3').textContent=Object.keys(pl).length}
 $('#e-name').value=pf.name;$('#e-bio').value=pf.bio;$('#e-st').value=pf.status;$('#e-col').value=pf.color;rp_();
 async function impFiles(fl){const a=[...fl].filter(f=>/\.(mp3|m4a|ogg|wav|flac|aac|opus)$/i.test(f.name));if(!a.length)return;for(const f of a)await fetch('/api/upload?name='+encodeURIComponent(f.name),{method:'POST',headers:{'x-gl':'1'},body:f});await loadLib();go('mu','songs')}
