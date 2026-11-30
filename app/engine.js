@@ -6,8 +6,14 @@ module.exports=function(o){
 const F=path.join(o.dataDir,'data.json');
 const S={dir:path.join(os.homedir(),'Downloads','Glassload'),parts:8,limit:0,concurrent:3,shutdown:false};let D={};const X={},PR={},PB={};
 try{const j=JSON.parse(fs.readFileSync(F,'utf8'));Object.assign(S,j.S);D=j.D;for(const d of Object.values(D))if(d.status=='downloading')d.status='paused'}catch(e){}
-const KVF=path.join(o.dataDir,'kv.json');let KV={};try{KV=JSON.parse(fs.readFileSync(KVF,'utf8'))}catch(x){}let kvT;const kvSave=()=>{clearTimeout(kvT);kvT=setTimeout(()=>{try{fs.mkdirSync(o.dataDir,{recursive:true});fs.writeFileSync(KVF+'.tmp',JSON.stringify(KV));fs.renameSync(KVF+'.tmp',KVF)}catch(x){}},150)};
-const save=()=>{try{fs.mkdirSync(o.dataDir,{recursive:true});fs.writeFileSync(F,JSON.stringify({S,D}))}catch(e){}};
+function writeJson(file,value){
+ fs.mkdirSync(o.dataDir,{recursive:true});
+ const temporary=file+'.tmp';
+ fs.writeFileSync(temporary,JSON.stringify(value));
+ fs.renameSync(temporary,file);
+}
+const KVF=path.join(o.dataDir,'kv.json');let KV={};try{KV=JSON.parse(fs.readFileSync(KVF,'utf8'))}catch(x){}let kvT;const kvSave=()=>{clearTimeout(kvT);kvT=setTimeout(()=>{try{writeJson(KVF,KV)}catch(x){}},150)};
+const save=()=>{try{writeJson(F,{S,D})}catch(e){}};
 const mdir=()=>{const p=path.join(S.dir,'Music');fs.mkdirSync(p,{recursive:true});return p};
 let nt=Date.now();const lim=n=>{const l=S.limit*1024;if(!l)return 0;nt=Math.max(nt,Date.now())+n/l*1000;return Math.max(0,nt-Date.now())};
 const get=(u,h,r=8)=>new Promise((ok,no)=>{const m=u.startsWith('https')?https:http;const q=m.get(u,{headers:{'User-Agent':UA,...h}},res=>{
@@ -33,7 +39,7 @@ async function run(id){const d=D[id];X[id]=false;d.err='';let iv;try{
  await Promise.all(rg.map((r,k)=>part(id,k,r[0],r[1],fn)));clearInterval(iv);d.speed=0;
  if(X[id]){d.status='paused';return}if(d.err)throw new Error(d.err);
  await merge(fn,rg.length);d.done=d.size||PB[id].reduce((a,b)=>a+b,0);d.status='complete';o.onDone&&o.onDone(d)
-}catch(e){clearInterval(iv);d.speed=0;d.status=X[id]?'paused':'error';if(!X[id])d.err=e.message}}
+}catch(e){clearInterval(iv);d.speed=0;d.status=X[id]?'paused':'error';if(!X[id])d.err=e.message}finally{save()}}
 const dl=(u,f)=>new Promise((ok,no)=>get(u,{}).then(r=>{if(r.statusCode!=200){r.resume();return no(new Error('HTTP '+r.statusCode))}const ws=fs.createWriteStream(f);r.on('error',no);ws.on('error',no);r.setTimeout(30000,()=>r.destroy(new Error('timeout')));r.pipe(ws);ws.on('finish',()=>ok())}).catch(no));
 let ytP;const ytdlp=()=>ytP||(ytP=(async()=>{const w=process.platform=='win32',f=path.join(o.dataDir,'bin',w?'yt-dlp.exe':'yt-dlp');if(fs.existsSync(f)&&fs.statSync(f).size>1e6)return f;fs.mkdirSync(path.dirname(f),{recursive:true});
  let last;for(let t=0;t<3;t++){try{await dl('https://github.com/yt-dlp/yt-dlp/releases/latest/download/'+(w?'yt-dlp.exe':'yt-dlp'),f+'.tmp');fs.renameSync(f+'.tmp',f);fs.chmodSync(f,0o755);return f}catch(er){last=er;await new Promise(r=>setTimeout(r,1500))}}
@@ -63,7 +69,10 @@ const srv=http.createServer((q,s)=>{const u=new URL(q.url,'http://x'),p=u.pathna
  if(q.method=='GET'){
   if(p=='/api/state')return J({S,D:Object.values(D)});
   if(p=='/api/kv')return J(KV);
-  if(p=='/api/music')return J(fs.readdirSync(mdir()).filter(f=>AUD.includes(path.extname(f).toLowerCase())).sort());
+  if(p=='/api/music'){
+   try{return J(fs.readdirSync(mdir()).filter(f=>AUD.includes(path.extname(f).toLowerCase())).sort())}
+   catch(e){return J({error:'Could not read the music library'},500)}
+  }
   if(p.startsWith('/media/')){const f=path.join(mdir(),path.basename(decodeURIComponent(p.slice(7))));if(!fs.existsSync(f))return J({},404);const z=fs.statSync(f).size;let a=0,b=z-1,c=200;const m=/bytes=(\d+)-(\d*)/.exec(q.headers.range||'');if(m){a=+m[1];b=m[2]?+m[2]:z-1;c=206}
    const h={'Content-Type':{'.mp3':'audio/mpeg','.m4a':'audio/mp4','.ogg':'audio/ogg','.wav':'audio/wav','.flac':'audio/flac','.aac':'audio/aac','.opus':'audio/ogg'}[path.extname(f).toLowerCase()]||'audio/mpeg','Accept-Ranges':'bytes','Content-Length':b-a+1};if(c==206)h['Content-Range']=`bytes ${a}-${b}/${z}`;s.writeHead(c,h);return fs.createReadStream(f,{start:a,end:b}).pipe(s)}
   {const rel=p=='/'?'index.html':decodeURIComponent(p.slice(1)),f=path.normalize(path.join(o.uiDir,rel));if(!f.startsWith(path.normalize(o.uiDir+path.sep)))return J({},403);
