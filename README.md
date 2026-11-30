@@ -1,48 +1,39 @@
 # Glassload
 
-Glassload is a portable Windows download manager with a glass-style interface. It supports downloading YouTube videos as MP4 or MP3 and includes a built-in music player.
+Glassload is a Windows desktop app for managing downloads and playing media. Queue, pause, resume, or schedule downloads, save YouTube videos as MP4 or MP3, and organize music into playlists in the built-in player.
 
-## Download
+## Download for Windows
 
-**[Download the Glassload v0.8.3.1 Windows installer][installer]** · [SHA-256 checksum][installer-checksum]
+| Package | How to use it |
+| --- | --- |
+| [Windows installer][installer] · [SHA-256][installer-checksum] | Run setup and open Glassload from the Start menu. It installs for your user account without administrator privileges. |
+| [Portable ZIP][portable] | Extract the archive and run `Glassload.exe` inside the `Glassload` folder. |
 
-Run the installer, then open Glassload from the Windows Start menu. It installs for the current user without administrator privileges. To remove it, use Windows **Settings → Apps → Installed apps**.
+Both packages are for 64-bit Windows and are unsigned. The first time you use YouTube downloads, Glassload downloads yt-dlp and FFmpeg. See [GitHub Releases][releases] for all downloads.
 
-For a portable copy, [download the ZIP][download], extract it, and run `Glassload.exe` from the `Glassload` folder. Both downloads are for 64-bit Windows and are unsigned. Glassload downloads yt-dlp and FFmpeg the first time you use its YouTube download feature.
+## Start developing
 
-Visit [Releases][releases] for other versions.
-
-## Build the Windows installer
-
-Install [Inno Setup 6.7][inno], then download the portable ZIP and obtain its SHA-256 digest from the GitHub release asset. Save the ZIP in `dist/` and run this example from the repository root in PowerShell.
+From the repository root on Windows with Node.js 24, run these commands in PowerShell.
 
 ```powershell
-.\packaging\Build-WindowsInstaller.ps1 `
-  -PortableZip .\dist\Glassload-portable-win64.zip `
-  -Version 0.8.3.1 `
-  -Sha256 f4de482c469bc50baa6f4878977bead732aaee54d2bf7ce7b1771fa157732fcc
+cd app
+npm.cmd ci
+npm.cmd run check
+npm.cmd start
 ```
 
-If the compiler is installed in a custom location, pass its `ISCC.exe` path with `-IsccPath`. The script verifies the ZIP and writes the installer and its checksum to `dist/`. It packages the existing release binaries and their bundled license notices.
+- [`app/`](app/) contains the Electron app, download engine, and interface.
+- [`packaging/`](packaging/) contains the Windows installer recipe and build instructions.
+- [Contributing](CONTRIBUTING.md) covers development profiles, bug reports, and pull requests.
 
-## Feedback and contributions
-
-Open an [issue][issues] to report a bug or suggest a feature. For bug reports, include your Glassload version, Windows version, steps to reproduce the issue, and what you expected to happen.
-
-The [Electron project](app/) is included in the repository. See the [contribution guide](CONTRIBUTING.md) for local setup and how to submit code or documentation changes.
-
-## Contributors
-
-- [matin (@c0nfig-acc2)][maintainer] — project owner and initial contributor
+Report a problem or propose a change in [GitHub Issues][issues].
 
 ## License
 
-See the [MIT license](LICENSE) included in this repository.
+Glassload is available under the [MIT license](LICENSE). The bundled liquidGL library includes its [own license notice](app/ui/liquidGL.LICENSE.txt).
 
-[download]: https://github.com/c0nfig-acc2/internet-download-manager-v.2-glass-ui/releases/download/v0.8.3.1/Glassload-portable-win64.zip
-[installer]: https://github.com/c0nfig-acc2/internet-download-manager-v.2-glass-ui/releases/download/v0.8.3.1/Glassload-Setup-v0.8.3.1-win64.exe
-[installer-checksum]: https://github.com/c0nfig-acc2/internet-download-manager-v.2-glass-ui/releases/download/v0.8.3.1/Glassload-Setup-v0.8.3.1-win64.exe.sha256
-[releases]: https://github.com/c0nfig-acc2/internet-download-manager-v.2-glass-ui/releases
-[issues]: https://github.com/c0nfig-acc2/internet-download-manager-v.2-glass-ui/issues
-[maintainer]: https://github.com/c0nfig-acc2
-[inno]: https://jrsoftware.org/inno-setup/downloads
+[portable]: https://github.com/c0nfig-acc2/glassload/releases/download/v0.8.3.1/Glassload-portable-win64.zip
+[installer]: https://github.com/c0nfig-acc2/glassload/releases/download/v0.8.3.1/Glassload-Setup-v0.8.3.1-win64.exe
+[installer-checksum]: https://github.com/c0nfig-acc2/glassload/releases/download/v0.8.3.1/Glassload-Setup-v0.8.3.1-win64.exe.sha256
+[releases]: https://github.com/c0nfig-acc2/glassload/releases
+[issues]: https://github.com/c0nfig-acc2/glassload/issues
