@@ -29,7 +29,7 @@ If the compiler is installed in a custom location, pass its `ISCC.exe` path with
 
 Open an [issue][issues] to report a bug or suggest a feature. For bug reports, include your Glassload version, Windows version, steps to reproduce the issue, and what you expected to happen.
 
-Pull requests with documentation fixes and improvements are welcome.
+The [Electron project](app/) is included in the repository. See the [contribution guide](CONTRIBUTING.md) for local setup and how to submit code or documentation changes.
 
 ## Contributors
 

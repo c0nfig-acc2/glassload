@@ -1,0 +1,16 @@
+{
+  "name": "glassload",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Glassload download manager",
+  "main": "main.js",
+  "author": "Glassload",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check engine.js && node --check preload.js"
+  },
+  "devDependencies": {
+    "electron": "33.4.11"
+  }
+}
