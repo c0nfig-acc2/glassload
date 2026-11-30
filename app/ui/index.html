@@ -23,14 +23,14 @@ transition:width .7s cubic-bezier(.3,1.35,.4,1)}
 .prof{display:flex;gap:14px;align-items:center;margin:0 16px 12px;padding:8px 12px;border-radius:20px;background:#fff2;white-space:nowrap;overflow:hidden;box-shadow:inset 1px 1px 1px #fff6}
 .prof u{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;text-decoration:none;font-weight:700;background:radial-gradient(circle at 30% 25%,#fff,#7fb2ff 50%,#a45cff)}
 .prof em{font-style:normal;font-size:10px;padding:2px 7px;border-radius:9px;background:#fffd;color:#123;margin-left:6px}.prof small{display:block;opacity:.65}
-#sn{padding:4px 16px;overflow:auto;scrollbar-width:none;flex:1}.si{display:flex;align-items:center;gap:14px;padding:11px 12px;border-radius:18px;cursor:pointer;white-space:nowrap;transition:background .4s,transform .5s cubic-bezier(.34,2,.5,1)}
+#sn{padding:4px 16px;overflow:auto;scrollbar-width:none;flex:1;min-height:0}.si{display:flex;align-items:center;gap:14px;padding:11px 12px;border-radius:18px;cursor:pointer;white-space:nowrap;transition:background .4s,transform .5s cubic-bezier(.34,2,.5,1)}
 .si i{font-style:normal;width:40px;text-align:center;flex:none}.si em{margin-left:auto;font-style:normal;transition:transform .4s}.gr.open>.si em{transform:rotate(90deg)}
 .si span,.si em,.prof>div,.logo b,#stat,.col{opacity:0;transform:translateX(-8px);transition:.4s}
 #sb:hover :is(.si span,.si em,.prof>div,.logo b,#stat),#sb.pin :is(.si span,.si em,.prof>div,.logo b,#stat),#sb:hover .col,#sb.pin .col{opacity:1;transform:none;transition-delay:.12s}
 .si:hover{transform:translateX(4px) scale(1.03);background:#fff2;box-shadow:0 0 20px #fff3}.si.on{background:linear-gradient(135deg,#fff6,#fff2);box-shadow:inset 1px 1px 1px #fffc,0 0 26px #fff4,0 8px 20px #0004}
 .sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.3,1.3,.4,1)}.gr.open .sub{grid-template-rows:1fr}.sub>div{overflow:hidden}#sb:not(:hover):not(.pin) .sub{display:none}
 .sub a{display:block;margin:2px 0;padding:9px 14px 9px 66px;border-radius:13px;opacity:.7;cursor:pointer;white-space:nowrap;transition:.3s}.sub a:hover{opacity:1;background:#fff2}.sub a.on{opacity:1;background:#fff3;box-shadow:inset 1px 1px 1px #fff8}
-#nc{margin:8px 16px;padding:10px 12px;border-radius:22px;display:flex;gap:12px;align-items:center;white-space:nowrap;overflow:hidden;background:linear-gradient(135deg,#fffe,#d9e4ff);color:#102;box-shadow:0 10px 24px #0005}
+#nc{margin:8px 16px;padding:10px 12px;border-radius:22px;display:flex;flex-shrink:0;gap:12px;align-items:center;white-space:nowrap;overflow:hidden;background:linear-gradient(135deg,#fffe,#d9e4ff);color:#102;box-shadow:0 10px 24px #0005}
 .gem{width:40px;text-align:center;font-size:26px;flex:none;background:linear-gradient(135deg,#6a5cff,#36d6ff);-webkit-background-clip:text;color:transparent}#stat{font-size:12px}#stat b{display:block;font:800 19px system-ui}
 .sbb{margin:0 14px}
 /* windows */
@@ -147,7 +147,7 @@ body{position:relative}.bg{position:absolute!important;inset:0;height:100%;overf
 #Y[data-v=yh] .yf{display:none}
 #dz{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#0009;opacity:0;pointer-events:none;transition:opacity .2s}#dz.on{opacity:1}#dz .glass{padding:46px 70px;text-align:center;border:2px dashed #ffffff90;border-radius:34px}#dz b{display:block;font-size:22px;margin-bottom:6px}#dz small{opacity:.7}
 /* liquidGL active: the lenses draw the glass, so the CSS glass steps aside */
-body.gl .lgl{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;position:relative;z-index:22}body.gl .lgl::after,body.gl .lgl::before{display:none!important}
+.lgl.gl-ready{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;position:relative;z-index:22}.lgl.gl-ready::after,.lgl.gl-ready::before{display:none!important}
 /* liquidGL marks lens targets pointer-events:none; our bars hold real controls, so give clicks back */
 .lgl,.lgl *{pointer-events:auto!important}
 body.gl #ih{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;animation:none}
@@ -170,7 +170,7 @@ box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.
 #sb{background:rgba(255,255,255,.07);backdrop-filter:blur(10px) brightness(1.06);-webkit-backdrop-filter:blur(10px) brightness(1.06)}#sb:hover,#sb.pin{backdrop-filter:blur(16px) brightness(1.06);-webkit-backdrop-filter:blur(16px) brightness(1.06)}
 .dock{backdrop-filter:brightness(1.07) saturate(1.15)}.tb{backdrop-filter:brightness(1.07) saturate(1.15);-webkit-backdrop-filter:brightness(1.07) saturate(1.15)}
 /* ---- dock in GL mode: each style keeps its own look ---- */
-body.gl .sw.lgl{position:fixed;z-index:23}.dock{z-index:23!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.dock{z-index:23!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #fx{display:none;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;pointer-events:none}
 body.gl[data-st=neon] #fx{display:block;top:3px;bottom:3px;border-radius:999px;border:1.5px solid var(--ac);box-shadow:0 0 14px var(--ac),inset 0 0 12px color-mix(in srgb,var(--ac) 45%,transparent)!important}
 body.gl[data-st=neon] .dock{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 22px color-mix(in srgb,var(--ac) 70%,transparent)}
@@ -214,7 +214,7 @@ body.gl[data-st=bounce] #fx{display:none}
 <label class="row"><input id="s-shutdown" type="checkbox" style="width:auto" onchange="sv()"> Shut down PC when everything finishes</label><h3>Appearance</h3><label class="row"><input id="s-gl" type="checkbox" style="width:auto" onchange="kvs('gl',this.checked?1:0);location.reload()"> Real-time glass refraction (turn off on slower PCs)</label><h3 class="desk-only">Desktop</h3><label class="row desk-only"><input id="pf-tray" type="checkbox" style="width:auto" onchange="setPf()"> Keep running in the tray when the window is closed</label><label class="row desk-only"><input id="pf-boot" type="checkbox" style="width:auto" onchange="setPf()"> Start with Windows</label><label class="row desk-only"><input id="pf-clip" type="checkbox" style="width:auto" onchange="setPf()"> Offer to download links I copy</label></div></section>
 <section class="p" id="K"><h1>Appearance</h1><div class="look" id="look"></div><label class="row" style="margin-top:18px"><input type="checkbox" checked style="width:auto" onchange="snOn=this.checked"> UI sounds</label></section>
 </main>
-<nav class="dock glass" id="dk"><div class="gw"><i id="ih"></i><i id="fx"></i></div></nav><button class="btn sw lgl" onclick="$('#spop').classList.toggle('on')"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Style</button><div id="spop" class="glass"></div><div id="toast" class="glass"><b>Download this link?</b><small id="tu" style="display:block;opacity:.7;margin:4px 0 12px;word-break:break-all"></small><div class="row" style="margin:0"><button class="btn on" onclick="tAdd()">Download</button><button class="btn" onclick="tHide()">Dismiss</button></div></div><div id="md"><div class="glass"><h3 id="mdt"></h3><div id="mdf"></div><div class="row" style="margin:6px 0 0"><button class="btn on" onclick="_mk(1)">OK</button><button class="btn" onclick="_mk(0)">Cancel</button></div></div></div><div id="dz"><div class="glass"><b>Drop songs to add them to your library</b><small>MP3, M4A, FLAC, WAV, OGG, OPUS, AAC</small></div></div><div id="off" class="glass"><h2>Download engine is offline</h2><p id="offm"></p></div><div id="fp" class="glass"><button class="rb" style="position:absolute;right:22px;top:22px" onclick="fpt()" title="Close"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><div class="fl"><div class="art" id="fart">♪</div><b id="fnow">Not playing</b><small id="fsub"></small><input type="range" id="sk2" max="1000" value="0" oninput="seek(this.value)">
+<nav class="dock glass" id="dk" data-liquid-ignore><div class="gw"><i id="ih"></i><i id="fx"></i></div></nav><button class="btn sw" data-liquid-ignore onclick="$('#spop').classList.toggle('on')"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Style</button><div id="spop" class="glass" data-liquid-ignore></div><div id="toast" class="glass"><b>Download this link?</b><small id="tu" style="display:block;opacity:.7;margin:4px 0 12px;word-break:break-all"></small><div class="row" style="margin:0"><button class="btn on" onclick="tAdd()">Download</button><button class="btn" onclick="tHide()">Dismiss</button></div></div><div id="md"><div class="glass"><h3 id="mdt"></h3><div id="mdf"></div><div class="row" style="margin:6px 0 0"><button class="btn on" onclick="_mk(1)">OK</button><button class="btn" onclick="_mk(0)">Cancel</button></div></div></div><div id="dz"><div class="glass"><b>Drop songs to add them to your library</b><small>MP3, M4A, FLAC, WAV, OGG, OPUS, AAC</small></div></div><div id="off" class="glass"><h2>Download engine is offline</h2><p id="offm"></p></div><div id="fp" class="glass"><button class="rb" style="position:absolute;right:22px;top:22px" onclick="fpt()" title="Close"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><div class="fl"><div class="art" id="fart">♪</div><b id="fnow">Not playing</b><small id="fsub"></small><input type="range" id="sk2" max="1000" value="0" oninput="seek(this.value)">
 <div class="cc"><button class="rb" onclick="nx(-1)" title="Previous"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6v12L8.5 12zM6 6v12"/></svg></button><button class="rb pl" id="pp2" onclick="tg()" title="Play / pause"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></button><button class="rb" onclick="nx(1)" title="Next"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v12l9.5-6zM18 6v12"/></svg></button></div></div><div class="fr"><h3>Up Next</h3><div id="fq"></div></div></div><audio id="au"></audio>
 <script src="liquidGL.js"></script>
 <script>
@@ -239,7 +239,7 @@ b.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.s==sb));con
 function go(nw,ns){w=nw;sb=ns||W[w][2][0][1];let s=W[w][2].find(s=>s[1]==sb);if(!s){s=W[w][2][0];sb=s[1]}
 document.querySelectorAll('.gr').forEach(g=>g.firstElementChild.classList.toggle('on',g.dataset.k==w));$('#Y').dataset.v=sb;tabs();
 document.querySelectorAll('.p').forEach(p=>p.classList.toggle('on',p.id==s[2]));document.querySelectorAll('.dock a').forEach(a=>a.classList.toggle('on',a.dataset.w==w));$('#tt').textContent=W[w][0]+'  ·  '+s[0];$('#cap').style.display=w=='mu'?'flex':'none';av='';place(null,null,!DL.init);rd();rl();recap();if(w=='pf')rp_()}
-const dk=$('#dk'),ih=$('#ih'),DL={x:0,w:0,vx:0,vw:0,tx:0,tw:0,run:0,t:0,init:0};let dg=0,dx=0,hv=null;
+const dk=$('#dk'),ih=$('#ih'),DL={x:0,w:0,vx:0,vw:0,tx:0,tw:0,run:0,t:0,init:0};let dockPointer=null,dx=0,hv=null;
 const dTabs=()=>[...document.querySelectorAll('.dock a')];
 function lensBox(a,px){const wd=a.offsetWidth,wi=cs=='bounce'?50:wd+10;let cx=a.offsetLeft+wd/2;if(px!=null)cx+=(px-cx)*.42;return{x:Math.min(Math.max(cx-wi/2,0),dk.clientWidth-wi),w:wi}}
 const fx=$('#fx');function dockDraw(st){const w=Math.max(10,DL.w+st)+'px',t=`translateX(${DL.x-st/2}px)`;ih.style.width=w;ih.style.transform=t;fx.style.width=w;fx.style.transform=t}
@@ -249,11 +249,16 @@ function dockStep(t){const dt=Math.max(0,Math.min(.12,(t-DL.t)/1000)),n=Math.max
  dockDraw(cs=='liquid'||cs=='neon'?Math.min(Math.abs(DL.vx)*.055,38):0);requestAnimationFrame(dockStep)}
 function place(a,px,snap){a=a||document.querySelector('.dock a.on');if(!a)return;const b=lensBox(a,px);dockGo(b.x,b.w,snap)}
 const nearest=px=>dTabs().sort((x,y)=>Math.abs(x.getBoundingClientRect().left+x.offsetWidth/2-px)-Math.abs(y.getBoundingClientRect().left+y.offsetWidth/2-px))[0];
-dk.addEventListener('pointermove',e=>{if(dg)return;const a=nearest(e.clientX);place(a,e.clientX-dk.getBoundingClientRect().left);if(hv!==a){if(hv)hv.classList.remove('hv');hv=a;a.classList.add('hv');dk.classList.add('hovering')}});
-dk.addEventListener('pointerleave',()=>{if(dg)return;if(hv)hv.classList.remove('hv');hv=null;dk.classList.remove('hovering');place()});
-dk.addEventListener('pointerdown',e=>{dg=1;dx=e.clientX;ih.classList.add('dg')});
-addEventListener('pointermove',e=>{if(dg&&Math.abs(e.clientX-dx)>6){const w=DL.tw;dockGo(Math.min(Math.max(e.clientX-dk.getBoundingClientRect().left-w/2,0),dk.clientWidth-w),w)}});
-addEventListener('pointerup',e=>{if(!dg)return;dg=0;ih.classList.remove('dg');if(Math.abs(e.clientX-dx)>6)go(nearest(e.clientX).dataset.w);else place(hv||undefined)});
+function clearDockHover(){hv?.classList.remove('hv');hv=null;dk.classList.remove('hovering')}
+function endDockDrag(){dockPointer=null;ih.classList.remove('dg')}
+function resetDock(){endDockDrag();clearDockHover();place(null,null,true)}
+dk.addEventListener('pointermove',e=>{if(dockPointer!==null)return;const a=nearest(e.clientX);place(a,e.clientX-dk.getBoundingClientRect().left);if(hv!==a){if(hv)hv.classList.remove('hv');hv=a;a.classList.add('hv');dk.classList.add('hovering')}});
+dk.addEventListener('pointerleave',()=>{if(dockPointer===null){clearDockHover();place()}});
+dk.addEventListener('pointerdown',e=>{if(e.button!==0||dockPointer!==null)return;dockPointer=e.pointerId;dx=e.clientX;ih.classList.add('dg')});
+addEventListener('pointermove',e=>{if(e.pointerId===dockPointer&&Math.abs(e.clientX-dx)>6){const w=DL.tw;dockGo(Math.min(Math.max(e.clientX-dk.getBoundingClientRect().left-w/2,0),dk.clientWidth-w),w)}});
+addEventListener('pointerup',e=>{if(e.pointerId!==dockPointer)return;endDockDrag();if(Math.abs(e.clientX-dx)>6)go(nearest(e.clientX).dataset.w);else place(hv||undefined)});
+addEventListener('pointercancel',e=>{if(e.pointerId===dockPointer)resetDock()});
+addEventListener('blur',resetDock);
 function setSt(v){if(!['liquid','neon','bounce','spot'].includes(v))v='liquid';cs=v;document.body.dataset.st=v;kvs('st',v);document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s==v));place()}
 const sl=[['liquid','Liquid glass'],['neon','Dark neon lens'],['bounce','Bounce'],['spot','Spotlight']].map(a=>`<button class="btn" data-s="${a[0]}" onclick="setSt('${a[0]}')">${a[1]}</button>`).join('');$('#look').innerHTML=sl;$('#spop').innerHTML=sl;
 const fb=n=>n>1e9?(n/1e9).toFixed(2)+' GB':n>1e6?(n/1e6).toFixed(1)+' MB':(n/1e3|0)+' KB';
@@ -325,11 +330,40 @@ tAdd=()=>{/youtu\.?be/i.test(lk)?add('yt',[lk],{fmt:'mp4',q:'1080'}):add('file',
 if(window.native){document.body.classList.add('desk');native.getPrefs().then(p=>{$('#pf-tray').checked=p.tray;$('#pf-boot').checked=p.boot;$('#pf-clip').checked=p.clip});native.onLink(u=>{lk=u;$('#tu').textContent=u;$('#toast').classList.add('on')})}
 document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>{e.preventDefault();dc=0;$('#dz').classList.remove('on');if(e.dataTransfer.files&&e.dataTransfer.files.length){impFiles(e.dataTransfer.files);return}const t=e.dataTransfer.getData('text/uri-list')||e.dataTransfer.getData('text'),u=t.split(/\s+/).filter(x=>/^https?:/.test(x));if(u.length){add('file',u);go('dl','act')}});
 function fitBg(){const i=$('#wall'),W=innerWidth,H=innerHeight,nw=i.naturalWidth||2400,nh=i.naturalHeight||1601,r=Math.max(W/nw,H/nh),w=nw*r,h=nh*r;Object.assign(i.style,{width:w+'px',height:h+'px',left:(W-w)/2+'px',top:(H-h)/2+'px'})}fitBg();$('#wall').addEventListener('load',()=>{fitBg();recap()});addEventListener('resize',()=>{fitBg();recap()});
-let rcT;const recap=()=>{clearTimeout(rcT);rcT=setTimeout(()=>{try{window.__liquidGLRenderer__&&window.__liquidGLRenderer__.captureSnapshot()}catch(e){}},900)};
-function initGL(){if(!window.liquidGL||/nogl/.test(location.search)||kvg('gl',1)==0)return;try{const B={snapshot:'body',resolution:1.5,zIndex:21,reveal:'none',frost:0,tilt:false,draggable:false,interaction:'none',helper:false,shadow:true,specular:true};
- liquidGL({...B,target:'.lgl',refraction:.01,aberration:0,bevelDepth:.06,bevelWidth:.22,tint:'rgba(255,255,255,0.05)',on:{init(){document.body.classList.add('gl')}}});
- liquidGL({...B,target:'#ih',refraction:.035,aberration:0,bevelDepth:.12,bevelWidth:.34,magnify:1.03,tint:'rgba(255,255,255,0.16)'});
-}catch(e){console.warn('liquidGL failed',e)}}
-addEventListener('load',()=>setTimeout(initGL,400));
+let rcT,glLenses=[];
+const glassRenderers=()=>new Set(glLenses.map(lens=>lens.renderer).filter(Boolean));
+const recap=()=>{
+ clearTimeout(rcT);
+ if(document.hidden||!glLenses.length)return;
+ rcT=setTimeout(()=>{
+  if(!document.hidden)for(const renderer of glassRenderers())renderer.captureSnapshot();
+ },900);
+};
+function stopGL(){
+ document.body.classList.remove('gl');
+ for(const lens of glLenses.splice(0)){lens.el.classList.remove('gl-ready');lens.destroy()}
+}
+function initGL(){
+ if(!window.liquidGL||/nogl/.test(location.search)||kvg('gl',1)==0)return;
+ try{
+  const base={snapshot:'body',resolution:1.5,zIndex:21,reveal:'none',content:false,deferActivation:true};
+  const panels=liquidGL({...base,target:'.lgl',bevelDepth:.06,bevelWidth:.22,tint:'rgba(255,255,255,0.05)',on:{init(lens){lens.el.classList.add('gl-ready')}}});
+  glLenses.push(...[panels].flat());
+  glLenses.push(liquidGL({...base,target:'#ih',refraction:.035,bevelDepth:.12,bevelWidth:.34,magnify:1.03,tint:'rgba(255,255,255,0.16)',on:{init(){document.body.classList.add('gl')}}}));
+  const renderers=glassRenderers();
+  if(!renderers.size){stopGL();return}
+  for(const renderer of renderers){
+   renderer.canvas.addEventListener('webglcontextlost',stopGL,{once:true});
+   renderer._backendReady.then(ready=>{
+    if(!ready){stopGL();return}
+    renderer.backend?.device?.lost.then(stopGL);
+   });
+  }
+ }catch(e){stopGL();console.warn('liquidGL failed',e)}
+}
+function resumeChrome(){if(!document.hidden){resetDock();recap()}}
+addEventListener('load',()=>{resetDock();initGL()});
+addEventListener('focus',resumeChrome);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)resetDock();else resumeChrome()});
 $('#s-gl').checked=kvg('gl',1)!=0;sp($('#vol'));setSt(kvg('st','liquid'));go('dl','act');poll();setInterval(poll,1000);addEventListener('resize',place);
 </script></body></html>

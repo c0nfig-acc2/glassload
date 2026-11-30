@@ -5879,6 +5879,10 @@ fn fs() -> @location(0) vec4<f32> {
       this._renderSignature = null;
       this.textureWidth = srcCanvas.width;
       this.textureHeight = srcCanvas.height;
+      // Keep opted-in controls visible until their first snapshot is ready.
+      for (const lens of this._pendingReveal) {
+        if (lens.options.deferActivation) lens._activate();
+      }
       this._invalidateDynamicRegion(
         0,
         0,
@@ -6014,10 +6018,12 @@ fn fs() -> @location(0) vec4<f32> {
         }
       }
 
-      if (this.backend) {
-        lens._activate();
-      } else {
-        this._pendingLensActivation.push(lens);
+      if (!options.deferActivation || this.hasTexture) {
+        if (this.backend) {
+          lens._activate();
+        } else {
+          this._pendingLensActivation.push(lens);
+        }
       }
 
       if (!this.hasTexture) {
